@@ -158,7 +158,7 @@ impl RecordPage {
 
 #[cfg(test)]
 mod tests {
-    use rand::Rng;
+    use rand::RngExt;
     use std::{fs, path::Path};
 
     use super::*;
@@ -189,10 +189,10 @@ mod tests {
 
         println!("Filling the page with random records.");
 
-        let mut rng = rand::thread_rng();
+        let mut rng = rand::rng();
         let mut next_slot = rp.insert_after(-1);
         while let Some(slot) = next_slot {
-            let n: i32 = rng.gen_range(1..50);
+            let n: i32 = rng.random_range(1..50);
             rp.set_i32(slot, "A", n)?;
             rp.set_string(slot, "B", format!("rec{}", n))?;
             println!("inserting into slot {}: {{{}, rec{}}}", slot, n, n);

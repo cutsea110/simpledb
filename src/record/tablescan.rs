@@ -274,7 +274,7 @@ impl TableScan {
 
 #[cfg(test)]
 mod tests {
-    use rand::Rng;
+    use rand::RngExt;
     use std::{fs, path::Path};
 
     use super::*;
@@ -301,10 +301,10 @@ mod tests {
         let mut ts = TableScan::new(Arc::clone(&tx), "T", layout)?;
         println!("Filling the table with 50 random records.");
         ts.before_first()?;
-        let mut rng = rand::thread_rng();
+        let mut rng = rand::rng();
         for _ in 0..50 {
             ts.insert()?;
-            let n: i32 = rng.gen_range(1..50);
+            let n: i32 = rng.random_range(1..50);
             ts.set_i32("A", n)?;
             ts.set_string("B", format!("rec{}", n))?;
             println!("inserting into slot {}: {{{}, rec{}}}", ts.get_rid()?, n, n);
