@@ -1,5 +1,5 @@
 use anyhow::Result;
-use chrono::NaiveDate;
+use jiff::civil::Date;
 use core::fmt;
 use std::sync::{Arc, Mutex};
 
@@ -56,7 +56,7 @@ impl Scan for SelectScan {
     fn get_bool(&mut self, fldname: &str) -> Result<bool> {
         self.s.lock().unwrap().get_bool(fldname)
     }
-    fn get_date(&mut self, fldname: &str) -> Result<NaiveDate> {
+    fn get_date(&mut self, fldname: &str) -> Result<Date> {
         self.s.lock().unwrap().get_date(fldname)
     }
     fn get_val(&mut self, fldname: &str) -> Result<Constant> {
@@ -97,7 +97,7 @@ impl UpdateScan for SelectScan {
         let mut us = self.s.lock().unwrap();
         us.to_update_scan()?.set_bool(fldname, val)
     }
-    fn set_date(&mut self, fldname: &str, val: NaiveDate) -> Result<()> {
+    fn set_date(&mut self, fldname: &str, val: Date) -> Result<()> {
         let mut us = self.s.lock().unwrap();
         us.to_update_scan()?.set_date(fldname, val)
     }

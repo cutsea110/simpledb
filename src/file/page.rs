@@ -1,5 +1,5 @@
 use anyhow::Result;
-use chrono::{Datelike, NaiveDate};
+use jiff::civil::Date;
 use core::fmt;
 use itertools::izip;
 use std::mem;
@@ -196,12 +196,12 @@ impl Page {
     // yyyy: u16
     // mm: u8
     // dd: u8
-    pub fn get_date(&self, offset: usize) -> Result<NaiveDate> {
+    pub fn get_date(&self, offset: usize) -> Result<Date> {
         self.get_u32(offset).map(|ymd| {
             let y = ymd >> 16;
             let m = (ymd >> 8) & 255;
             let d = ymd & 255;
-            NaiveDate::from_ymd_opt(y as i32, m, d).unwrap()
+            Date::new(y as i16, m as i8, d as i8).unwrap()
         })
     }
     // extends by exercise 3.17
@@ -209,8 +209,33 @@ impl Page {
     // yyyy: u16
     // mm: u8
     // dd: u8
-    pub fn set_date(&mut self, offset: usize, d: NaiveDate) -> Result<usize> {
-        let ymd = (((d.year() as u32) << 8) + d.month() << 8) + d.day();
+    pub fn set_date(&mut self, offset: usize, d: Date) -> Result<usize> {
+        let ymd = ((((d.year() as u32) << 8) + d.month() as u32) << 8) + d.day() as u32;
         self.set_u32(offset, ymd)
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn date_keeps_on_disk_layout() -> Result<()> {
+        let mut p = Page::new_from_size(16);
+
+        // yyyy: u16, mm: u8, dd: u8
+        p.set_date(0, Date::constant(2022, 6, 14))?;
+        assert_eq!(p.get_u32(0)?, (2022 << 16) + (6 << 8) + 14);
+        assert_eq!(p.get_date(0)?, Date::constant(2022, 6, 14));
+
+        // default value of the date type
+        p.set_date(4, Date::constant(0, 1, 1))?;
+        assert_eq!(p.get_u32(4)?, (1 << 8) + 1);
+        assert_eq!(p.get_date(4)?, Date::constant(0, 1, 1));
+
+        p.set_date(8, Date::constant(9999, 12, 31))?;
+        assert_eq!(p.get_date(8)?, Date::constant(9999, 12, 31));
+
+        Ok(())
     }
 }

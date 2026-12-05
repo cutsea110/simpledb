@@ -1,5 +1,5 @@
 use anyhow::Result;
-use chrono::NaiveDate;
+use jiff::civil::Date;
 use std::sync::{Arc, Mutex};
 
 use super::{
@@ -185,7 +185,7 @@ impl Transaction {
 
         Ok(())
     }
-    pub fn get_date(&mut self, blk: &BlockId, offset: i32) -> Result<NaiveDate> {
+    pub fn get_date(&mut self, blk: &BlockId, offset: i32) -> Result<Date> {
         self.concur_mgr.s_lock(blk)?;
         let mut buff = self.mybuffers.get_bufer(blk).unwrap().lock().unwrap();
         buff.contents().get_date(offset as usize)
@@ -194,7 +194,7 @@ impl Transaction {
         &mut self,
         blk: &BlockId,
         offset: i32,
-        val: NaiveDate,
+        val: Date,
         ok_to_log: bool,
     ) -> Result<()> {
         self.concur_mgr.x_lock(blk)?;
@@ -317,7 +317,7 @@ mod tests {
         tx1.set_date(
             &blk,
             90,
-            NaiveDate::from_ymd_opt(2022, 6, 14).unwrap(),
+            Date::constant(2022, 6, 14),
             false,
         )?;
         tx1.commit()?;
@@ -329,7 +329,7 @@ mod tests {
         assert_eq!(true, tx2.get_bool(&blk, 70)?);
         assert_eq!(false, tx2.get_bool(&blk, 80)?);
         assert_eq!(
-            NaiveDate::from_ymd_opt(2022, 6, 14).unwrap(),
+            Date::constant(2022, 6, 14),
             tx2.get_date(&blk, 90)?
         );
 

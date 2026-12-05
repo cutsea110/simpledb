@@ -1,5 +1,5 @@
 use anyhow::Result;
-use chrono::NaiveDate;
+use jiff::civil::Date;
 use std::sync::{Arc, Mutex};
 
 use super::{connection::EmbeddedConnection, metadata::EmbeddedMetaData};
@@ -37,7 +37,7 @@ impl<'a> ResultSetAdapter for EmbeddedResultSet<'a> {
     type Int32Value = i32;
     type StringValue = String;
     type BoolValue = bool;
-    type DateValue = NaiveDate;
+    type DateValue = Date;
     type Res = ();
 
     fn next(&self) -> Self::Next {

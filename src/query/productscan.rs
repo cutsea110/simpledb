@@ -1,5 +1,5 @@
 use anyhow::Result;
-use chrono::NaiveDate;
+use jiff::civil::Date;
 use core::fmt;
 use std::sync::{Arc, Mutex};
 
@@ -82,7 +82,7 @@ impl Scan for ProductScan {
             self.s2.lock().unwrap().get_bool(fldname)
         }
     }
-    fn get_date(&mut self, fldname: &str) -> Result<NaiveDate> {
+    fn get_date(&mut self, fldname: &str) -> Result<Date> {
         let mut s1 = self.s1.lock().unwrap();
         if s1.has_field(fldname) {
             s1.get_date(fldname)

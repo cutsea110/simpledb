@@ -1,5 +1,5 @@
 use anyhow::Result;
-use chrono::NaiveDate;
+use jiff::civil::Date;
 
 use super::{constant::Constant, updatescan::UpdateScan};
 use crate::{materialize::sortscan::SortScan, record::tablescan::TableScan};
@@ -11,7 +11,7 @@ pub trait Scan {
     fn get_i32(&mut self, fldname: &str) -> Result<i32>;
     fn get_string(&mut self, fldname: &str) -> Result<String>;
     fn get_bool(&mut self, fldname: &str) -> Result<bool>;
-    fn get_date(&mut self, fldname: &str) -> Result<NaiveDate>;
+    fn get_date(&mut self, fldname: &str) -> Result<Date>;
     fn get_val(&mut self, fldname: &str) -> Result<Constant>;
     fn has_field(&self, fldname: &str) -> bool;
     fn close(&mut self) -> Result<()>;

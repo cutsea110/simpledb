@@ -1,5 +1,5 @@
 use anyhow::Result;
-use chrono::NaiveDate;
+use jiff::civil::Date;
 use core::fmt;
 use std::sync::{Arc, Mutex};
 
@@ -145,7 +145,7 @@ impl Scan for MultibufferProductScan {
             None => Err(From::from(MultibufferProductScanError::NoProductScan)),
         }
     }
-    fn get_date(&mut self, fldname: &str) -> Result<NaiveDate> {
+    fn get_date(&mut self, fldname: &str) -> Result<Date> {
         match self.prodscan.as_ref() {
             Some(prodscan) => prodscan.lock().unwrap().get_date(fldname),
             None => Err(From::from(MultibufferProductScanError::NoProductScan)),

@@ -1,5 +1,5 @@
 use anyhow::Result;
-use chrono::NaiveDate;
+use jiff::civil::Date;
 use core::fmt;
 use std::sync::{Arc, Mutex};
 
@@ -70,7 +70,7 @@ impl Scan for IndexSelectScan {
     fn get_bool(&mut self, fldname: &str) -> Result<bool> {
         self.ts.lock().unwrap().get_bool(fldname)
     }
-    fn get_date(&mut self, fldname: &str) -> Result<NaiveDate> {
+    fn get_date(&mut self, fldname: &str) -> Result<Date> {
         self.ts.lock().unwrap().get_date(fldname)
     }
     fn get_val(&mut self, fldname: &str) -> Result<Constant> {

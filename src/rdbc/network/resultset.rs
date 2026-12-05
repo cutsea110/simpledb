@@ -1,5 +1,5 @@
 use anyhow::{anyhow, Result};
-use chrono::NaiveDate;
+use jiff::civil::Date;
 use log::trace;
 
 use super::metadata::NetworkResultSetMetaData;
@@ -11,7 +11,7 @@ pub enum Value {
     Int32(i32),
     String(String),
     Bool(bool),
-    Date(NaiveDate),
+    Date(Date),
 }
 
 pub struct NetworkResultSet {
@@ -59,12 +59,12 @@ impl NetworkResultSet {
                     remote_result_set::value::Bool(value) => Value::Bool(value),
                     remote_result_set::value::Date(value) => {
                         let value = value?;
-                        let date = NaiveDate::from_ymd_opt(
-                            value.get_year() as i32,
-                            value.get_month() as u32,
-                            value.get_day() as u32,
+                        let date = Date::new(
+                            value.get_year(),
+                            value.get_month() as i8,
+                            value.get_day() as i8,
                         )
-                        .ok_or_else(|| anyhow!("server returned an invalid date"))?;
+                        .map_err(|_| anyhow!("server returned an invalid date"))?;
                         Value::Date(date)
                     }
                 };

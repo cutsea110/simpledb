@@ -1,5 +1,5 @@
 use anyhow::Result;
-use chrono::NaiveDate;
+use jiff::civil::Date;
 use core::fmt;
 use std::sync::{Arc, Mutex};
 
@@ -109,7 +109,7 @@ impl Scan for GroupByScan {
     fn get_bool(&mut self, fldname: &str) -> Result<bool> {
         self.get_val(fldname)?.as_bool()
     }
-    fn get_date(&mut self, fldname: &str) -> Result<NaiveDate> {
+    fn get_date(&mut self, fldname: &str) -> Result<Date> {
         self.get_val(fldname)?.as_date()
     }
     fn get_val(&mut self, fldname: &str) -> Result<Constant> {

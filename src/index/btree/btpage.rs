@@ -1,5 +1,5 @@
 use anyhow::Result;
-use chrono::NaiveDate;
+use jiff::civil::Date;
 use core::fmt;
 use std::{
     mem,
@@ -146,7 +146,7 @@ impl BTPage {
                     tx.set_date(
                         blk,
                         (pos + offset) as i32,
-                        NaiveDate::from_ymd_opt(0, 1, 1).unwrap(), // NOTE: default 0000-01-01
+                        Date::constant(0, 1, 1), // NOTE: default 0000-01-01
                         false,
                     )?;
                 }
@@ -225,7 +225,7 @@ impl BTPage {
 
         Err(From::from(BTPageError::NoCurrentBlockError))
     }
-    fn get_date(&self, slot: i32, fldname: &str) -> Result<NaiveDate> {
+    fn get_date(&self, slot: i32, fldname: &str) -> Result<Date> {
         if let Some(currentblk) = self.currentblk.as_ref() {
             let pos = self.fldpos(slot, fldname);
             return self.tx.lock().unwrap().get_date(currentblk, pos);
@@ -279,7 +279,7 @@ impl BTPage {
 
         Err(From::from(BTPageError::NoCurrentBlockError))
     }
-    fn set_date(&mut self, slot: i32, fldname: &str, val: NaiveDate) -> Result<()> {
+    fn set_date(&mut self, slot: i32, fldname: &str, val: Date) -> Result<()> {
         if let Some(currentblk) = self.currentblk.as_ref() {
             let pos = self.fldpos(slot, fldname);
             let mut tx = self.tx.lock().unwrap();

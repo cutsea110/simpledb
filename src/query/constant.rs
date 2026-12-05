@@ -1,5 +1,5 @@
 use anyhow::Result;
-use chrono::NaiveDate;
+use jiff::civil::Date;
 use core::fmt;
 use log::debug;
 
@@ -27,7 +27,7 @@ pub enum Constant {
     I32(i32),
     String(String),
     Bool(bool),
-    Date(NaiveDate),
+    Date(Date),
 }
 impl PartialEq for Constant {
     fn eq(&self, other: &Self) -> bool {
@@ -44,7 +44,7 @@ impl PartialEq for Constant {
             },
             Constant::String(l) => match other {
                 Constant::String(r) => *l == *r,
-                Constant::Date(r) => *l == *r.format("%Y-%m-%d").to_string(),
+                Constant::Date(r) => *l == r.strftime("%Y-%m-%d").to_string(),
                 _ => false,
             },
             Constant::Bool(l) => match other {
@@ -52,7 +52,7 @@ impl PartialEq for Constant {
                 _ => false,
             },
             Constant::Date(l) => match other {
-                Constant::String(r) => *l.format("%Y-%m-%d").to_string() == *r,
+                Constant::String(r) => l.strftime("%Y-%m-%d").to_string() == *r,
                 Constant::Date(r) => *l == *r,
                 _ => false,
             },
@@ -68,7 +68,7 @@ impl fmt::Display for Constant {
             Constant::I32(ival) => write!(f, "{}", ival),
             Constant::String(sval) => write!(f, "'{}'", sval),
             Constant::Bool(bval) => write!(f, "{}", bval),
-            Constant::Date(dval) => write!(f, "{}", dval.format("%Y-%m-%d")),
+            Constant::Date(dval) => write!(f, "{}", dval.strftime("%Y-%m-%d")),
         }
     }
 }
@@ -86,7 +86,7 @@ impl Constant {
     pub fn new_bool(bval: bool) -> Self {
         Constant::Bool(bval)
     }
-    pub fn new_date(dval: NaiveDate) -> Self {
+    pub fn new_date(dval: Date) -> Self {
         Constant::Date(dval)
     }
     pub fn as_i16(&self) -> Result<i16> {
@@ -121,11 +121,11 @@ impl Constant {
             _ => Err(From::from(ConstantError::TypeError)),
         }
     }
-    pub fn as_date(&self) -> Result<NaiveDate> {
+    pub fn as_date(&self) -> Result<Date> {
         match self {
             Constant::String(sval) => {
                 debug!("try to convert from string to date: {}", sval);
-                NaiveDate::parse_from_str(sval, "%Y-%m-%d")
+                Date::strptime("%Y-%m-%d", sval)
                     .map_err(|_| From::from(ConstantError::TypeError))
             }
             Constant::Date(dval) => Ok(*dval),

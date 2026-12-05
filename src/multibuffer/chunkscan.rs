@@ -1,5 +1,5 @@
 use anyhow::Result;
-use chrono::NaiveDate;
+use jiff::civil::Date;
 use core::fmt;
 use std::sync::{Arc, Mutex};
 
@@ -116,7 +116,7 @@ impl Scan for ChunkScan {
             .unwrap()
             .get_bool(self.currentslot, fldname)
     }
-    fn get_date(&mut self, fldname: &str) -> Result<NaiveDate> {
+    fn get_date(&mut self, fldname: &str) -> Result<Date> {
         self.rp
             .as_mut()
             .unwrap()

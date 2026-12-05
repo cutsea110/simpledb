@@ -1,5 +1,5 @@
 use anyhow::Result;
-use chrono::NaiveDate;
+use jiff::civil::Date;
 use num_derive::FromPrimitive;
 use num_traits::FromPrimitive;
 use std::sync::{Arc, Mutex};
@@ -46,7 +46,7 @@ impl RecordPage {
         let mut tx = self.tx.lock().unwrap();
         tx.get_bool(&self.blk, fldpos)
     }
-    pub fn get_date(&mut self, slot: i32, fldname: &str) -> Result<NaiveDate> {
+    pub fn get_date(&mut self, slot: i32, fldname: &str) -> Result<Date> {
         let fldpos = self.offset(slot) + self.layout.offset(fldname) as i32;
         let mut tx = self.tx.lock().unwrap();
         tx.get_date(&self.blk, fldpos)
@@ -71,7 +71,7 @@ impl RecordPage {
         let mut tx = self.tx.lock().unwrap();
         tx.set_bool(&self.blk, fldpos as i32, val, true)
     }
-    pub fn set_date(&mut self, slot: i32, fldname: &str, val: NaiveDate) -> Result<()> {
+    pub fn set_date(&mut self, slot: i32, fldname: &str, val: Date) -> Result<()> {
         let fldpos = self.offset(slot) + self.layout.offset(fldname) as i32;
         let mut tx = self.tx.lock().unwrap();
         tx.set_date(&self.blk, fldpos as i32, val, true)
@@ -105,7 +105,7 @@ impl RecordPage {
                         tx.set_date(
                             &self.blk,
                             fldpos,
-                            NaiveDate::from_ymd_opt(0, 1, 1).unwrap(), // NOTE: default 0000-01-01
+                            Date::constant(0, 1, 1), // NOTE: default 0000-01-01
                             false,
                         )?;
                     }

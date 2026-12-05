@@ -1,5 +1,5 @@
 use anyhow::Result;
-use chrono::NaiveDate;
+use jiff::civil::Date;
 use core::fmt;
 use std::{
     mem,
@@ -16,7 +16,7 @@ use crate::{
 pub struct SetDateRecord {
     txnum: i32,
     offset: i32,
-    val: NaiveDate,
+    val: Date,
     blk: BlockId,
 }
 
@@ -71,7 +71,7 @@ impl SetDateRecord {
         txnum: i32,
         blk: &BlockId,
         offset: i32,
-        val: NaiveDate,
+        val: Date,
     ) -> Result<i32> {
         let tpos = mem::size_of::<i32>();
         let fpos = tpos + mem::size_of::<i32>();

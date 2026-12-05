@@ -184,7 +184,7 @@ impl FileMgr {
 
 #[cfg(test)]
 mod tests {
-    use chrono::NaiveDate;
+    use jiff::civil::Date;
 
     use super::*;
     use crate::server::simpledb::SimpleDB;
@@ -255,7 +255,7 @@ mod tests {
 
         let pos7 = pos6 + size;
         let size = p1
-            .set_date(pos7, NaiveDate::from_ymd_opt(2022, 6, 14).unwrap())
+            .set_date(pos7, Date::constant(2022, 6, 14))
             .expect("set date");
 
         let pos8 = pos7 + size;
@@ -281,7 +281,7 @@ mod tests {
         assert_eq!(true, p2.get_bool(pos5).expect("get bool"));
         assert_eq!(false, p2.get_bool(pos6).expect("get bool"));
         assert_eq!(
-            NaiveDate::from_ymd_opt(2022, 6, 14).unwrap(),
+            Date::constant(2022, 6, 14),
             p2.get_date(pos7).expect("get bool")
         );
         assert_eq!(

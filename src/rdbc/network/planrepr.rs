@@ -1,4 +1,4 @@
-use chrono::NaiveDate;
+use jiff::civil::Date;
 use itertools::Itertools;
 use std::sync::Arc;
 
@@ -10,7 +10,7 @@ pub enum Constant {
     I32(i32),
     String(String),
     Bool(bool),
-    Date(NaiveDate),
+    Date(Date),
 }
 impl<'a> From<remote_statement::constant::Reader<'a>> for Constant {
     fn from(c: remote_statement::constant::Reader<'a>) -> Self {
@@ -21,10 +21,10 @@ impl<'a> From<remote_statement::constant::Reader<'a>> for Constant {
             remote_statement::constant::Bool(v) => Self::Bool(v),
             remote_statement::constant::Date(v) => {
                 let v = v.unwrap();
-                let year = v.get_year() as i32;
-                let month = v.get_month() as u32;
-                let day = v.get_day() as u32;
-                Self::Date(NaiveDate::from_ymd_opt(year, month, day).unwrap())
+                let year = v.get_year();
+                let month = v.get_month() as i8;
+                let day = v.get_day() as i8;
+                Self::Date(Date::new(year, month, day).unwrap())
             }
         }
     }

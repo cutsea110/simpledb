@@ -1,5 +1,5 @@
 use anyhow::Result;
-use chrono::NaiveDate;
+use jiff::civil::Date;
 use core::fmt;
 use std::sync::{Arc, Mutex};
 
@@ -132,7 +132,7 @@ impl RecoveryMgr {
             "set_bool".to_string(),
         )))
     }
-    pub fn set_date(&mut self, buff: &mut Buffer, offset: i32, _new_val: NaiveDate) -> Result<i32> {
+    pub fn set_date(&mut self, buff: &mut Buffer, offset: i32, _new_val: Date) -> Result<i32> {
         let old_val = buff.contents().get_date(offset as usize)?;
         if let Some(blk) = buff.block() {
             return SetDateRecord::write_to_log(

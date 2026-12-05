@@ -1,5 +1,5 @@
 use anyhow::Result;
-use chrono::NaiveDate;
+use jiff::civil::Date;
 use core::fmt;
 use std::sync::{Arc, Mutex};
 
@@ -85,7 +85,7 @@ impl Scan for TableScan {
             .unwrap()
             .get_bool(self.currentslot, fldname)
     }
-    fn get_date(&mut self, fldname: &str) -> Result<NaiveDate> {
+    fn get_date(&mut self, fldname: &str) -> Result<Date> {
         self.rp
             .as_mut()
             .unwrap()
@@ -103,7 +103,7 @@ impl Scan for TableScan {
             )),
             FieldType::DATE => Ok(Constant::new_date(
                 self.get_date(fldname)
-                    .unwrap_or(NaiveDate::from_ymd_opt(0, 1, 1).unwrap()), // NOTE: default 0000-01-01
+                    .unwrap_or(Date::constant(0, 1, 1)), // NOTE: default 0000-01-01
             )),
         };
     }
@@ -157,7 +157,7 @@ impl UpdateScan for TableScan {
             .unwrap()
             .set_bool(self.currentslot, fldname, val)
     }
-    fn set_date(&mut self, fldname: &str, val: NaiveDate) -> Result<()> {
+    fn set_date(&mut self, fldname: &str, val: Date) -> Result<()> {
         self.rp
             .as_mut()
             .unwrap()

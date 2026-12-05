@@ -1,5 +1,5 @@
 use anyhow::Result;
-use chrono::NaiveDate;
+use jiff::civil::Date;
 use core::fmt;
 use std::sync::{Arc, Mutex};
 
@@ -76,7 +76,7 @@ impl Scan for ProjectScan {
             )))
         }
     }
-    fn get_date(&mut self, fldname: &str) -> Result<NaiveDate> {
+    fn get_date(&mut self, fldname: &str) -> Result<Date> {
         if self.has_field(fldname) {
             self.s.lock().unwrap().get_date(fldname)
         } else {

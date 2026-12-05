@@ -1,5 +1,5 @@
 use anyhow::Result;
-use chrono::NaiveDate;
+use jiff::civil::Date;
 use core::fmt;
 use std::sync::{Arc, Mutex};
 
@@ -160,7 +160,7 @@ impl Scan for SortScan {
             ScanEither::NoScan => Err(From::from(SortScanError::NoCurrentScan)),
         }
     }
-    fn get_date(&mut self, fldname: &str) -> Result<NaiveDate> {
+    fn get_date(&mut self, fldname: &str) -> Result<Date> {
         match self.currentscan {
             ScanEither::Scan1 => self.s1.lock().unwrap().get_date(fldname),
             ScanEither::Scan2 => self.s2.as_ref().unwrap().lock().unwrap().get_date(fldname),

@@ -1,5 +1,5 @@
 use anyhow::Result;
-use chrono::NaiveDate;
+use jiff::civil::Date;
 use core::fmt;
 use std::sync::{Arc, Mutex};
 
@@ -103,7 +103,7 @@ impl Scan for IndexJoinScan {
             self.lhs.lock().unwrap().get_bool(fldname)
         }
     }
-    fn get_date(&mut self, fldname: &str) -> Result<NaiveDate> {
+    fn get_date(&mut self, fldname: &str) -> Result<Date> {
         if self.rhs.lock().unwrap().has_field(fldname) {
             self.rhs.lock().unwrap().get_date(fldname)
         } else {

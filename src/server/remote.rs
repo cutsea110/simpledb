@@ -1,6 +1,5 @@
 use capnp::capability::Promise;
 use capnp_rpc::pry;
-use chrono::Datelike;
 use log::{info, trace};
 use std::{
     cell::{Cell, RefCell},
@@ -289,7 +288,7 @@ fn set_constant(cnst: &Constant, c: &mut remote_statement::constant::Builder) {
         }
         Constant::Date(d) => {
             let mut dt = c.reborrow().init_date();
-            dt.set_year(d.year() as i16);
+            dt.set_year(d.year());
             dt.set_month(d.month() as u8);
             dt.set_day(d.day() as u8);
         }
@@ -911,7 +910,7 @@ impl remote_result_set::Server for RemoteResultSetImpl {
                     Constant::Bool(value) => output.set_bool(*value),
                     Constant::Date(value) => {
                         let mut date = output.init_date();
-                        date.set_year(value.year() as i16);
+                        date.set_year(value.year());
                         date.set_month(value.month() as u8);
                         date.set_day(value.day() as u8);
                     }
@@ -964,7 +963,7 @@ mod tests {
         fn get_bool(&mut self, _: &str) -> anyhow::Result<bool> {
             Err(anyhow::anyhow!("read failed"))
         }
-        fn get_date(&mut self, _: &str) -> anyhow::Result<chrono::NaiveDate> {
+        fn get_date(&mut self, _: &str) -> anyhow::Result<jiff::civil::Date> {
             Err(anyhow::anyhow!("read failed"))
         }
         fn get_val(&mut self, _: &str) -> anyhow::Result<Constant> {
