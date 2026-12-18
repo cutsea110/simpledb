@@ -12,22 +12,22 @@ capnpc = "0.28.3"
 
 [dependencies]
 anyhow = "1.0.105"
-capnp = "0.28.4"
-capnp-rpc = "0.28.3"
-combine = "4.6.9"
-env_logger = "0.11.12"
+capnp = "0.28.6"
+capnp-rpc = "0.28.5"
+combine = "4.6.10"
+env_logger = "0.11.13"
 futures = "0.3.34"
-itertools = "0.15.0"
-jiff = {version = "1.1.0", default-features = false, features = ["std"]}
+itertools = "0.16.0"
+jiff = {version = "1.1.1", default-features = false, features = ["std"]}
 log = "0.4.35"
 num-derive = "0.5.1"
 num-traits = "0.2.19"
 structopt = "0.3.26"
-tokio = {version = "1.54.1", features = ["full"]}
+tokio = {version = "1.54.2", features = ["full"]}
 tokio-util = {version = "0.7.20", features = ["compat"]}
 
 [dev-dependencies]
-rand = "0.10.4"
+rand = "0.10.5"
 
 [lib]
 name = "simpledb"
